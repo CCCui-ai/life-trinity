@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生三合一 - 你的专属人生说明书</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定义深色神秘玄学风格样式 */
+
+        /* 背景星空渐变 */
+        .cosmic-bg {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0d1b2a 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 星空粒子效果容器 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        /* 单个星星样式 */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* 主题色 - 深紫色 */
+        .theme-purple {
+            --tw-purple: #7c3aed;
+        }
+
+        /* 渐变文字效果 */
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 卡片玻璃态效果 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 星盘旋转动画 */
+        .astrolabe {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 星盘外圈 */
+        .astrolabe-ring {
+            position: absolute;
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            border-radius: 50%;
+            animation: rotate-reverse 12s linear infinite;
+        }
+
+        .astrolabe-ring:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .astrolabe-ring:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            animation-direction: reverse;
+            animation-duration: 10s;
+        }
+
+        .astrolabe-ring:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            animation-duration: 8s;
+        }
+
+        @keyframes rotate-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        /* 星盘中心星星 */
+        .astrolabe-center {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #f59e0b 0%, #ec4899 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px #f59e0b, 0 0 40px #ec4899;
+        }
+
+        /* 星盘符号 */
+        .astrolabe-symbol {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(168, 85, 247, 0.8);
+        }
+
+        /* 按钮渐变背景 */
+        .btn-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 50%, #f59e0b 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #f472b6 50%, #fbbf24 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-gradient:active {
+            transform: translateY(0);
+        }
+
+        /* 输入框样式 */
+        .input-mystic {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-mystic:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            outline: none;
+        }
+
+        /* 下拉选择框样式 */
+        select.input-mystic {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a855f7'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em;
+            padding-right: 2.5rem;
+        }
+
+        /* 结果卡片入场动画 */
+        .result-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading 容器 */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 0;
+        }
+
+        .loading-container.active {
+            display: flex;
+        }
+
+        /* 浮动的星星装饰 */
+        .floating-star {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* 分享海报画布样式 */
+        #shareCanvas {
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="cosmic-bg text-white">
+    <!-- 星空背景容器 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- 主容器 -->
+    <div class="relative z-10 max-w-md mx-auto px-4 py-8">
+        <!-- 标题区域 -->
+        <header class="text-center mb-10">
+            <!-- 装饰性星星 -->
+            <div class="text-4xl mb-4">✨🌟✨</div>
+            <h1 class="text-3xl font-bold gradient-text mb-2">人生三合一</h1>
+            <p class="text-gray-400 text-sm">MBTI × 星座 × 生辰 = 你的专属人生说明书</p>
+        </header>
+
+        <!-- 输入表单区域 -->
+        <form id="lifeForm" class="glass-card rounded-2xl p-6 space-y-6 mb-8">
+            <!-- MBTI 输入 -->
+            <div>
+                <label class="block text-sm font-medium text-purple-300 mb-2">
+                    <span class="mr-2">🧠</span>你的 MBTI 人格类型
+                </label>
+                <select id="mbti" class="input-mystic w-full px-4 py-3 rounded-xl" required>
+                    <option value="" disabled selected>请选择你的 MBTI</option>
+                    <option value="INTJ">INTJ - 建筑师</option>
+                    <option value="INTP">INTP - 逻辑学家</option>
+                    <option value="ENTJ">ENTJ - 指挥官</option>
+                    <option value="ENTP">ENTP - 辩论家</option>
+                    <option value="INFJ">INFJ - 提倡者</option>
+                    <option value="INFP">INFP - 调停者</option>
+                    <option value="ENFJ">ENFJ - 主人公</option>
+                    <option value="ENFP">ENFP - 竞选者</option>
+                    <option value="ISTJ">ISTJ - 物流师</option>
+                    <option value="ISFJ">ISFJ - 守护者</option>
+                    <option value="ESTJ">ESTJ - 总经理</option>
+                    <option value="ESFJ">ESFJ - 执政官</option>
+                    <option value="ISTP">ISTP - 鉴赏家</option>
+                    <option value="ISFP">ISFP - 探险家</option>
+                    <option value="ESTP">ESTP - 企业家</option>
+                    <option value="ESFP">ESFP - 表演者</option>
+                </select>
+            </div>
+
+            <!-- 星座输入 -->
+            <div>
+                <label class="block text-sm font-medium text-purple-300 mb-2">
+                    <span class="mr-2">⭐</span>你的星座
+                </label>
+                <select id="constellation" class="input-mystic w-full px-4 py-3 rounded-xl" required>
+                    <option value="" disabled selected>请选择你的星座</option>
+                    <option value="白羊座">♈ 白羊座 (3.21-4.19)</option>
+                    <option value="金牛座">♉ 金牛座 (4.20-5.20)</option>
+                    <option value="双子座">♊ 双子座 (5.21-6.21)</option>
+                    <option value="巨蟹座">♋ 巨蟹座 (6.22-7.22)</option>
+                    <option value="狮子座">♌ 狮子座 (7.23-8.22)</option>
+                    <option value="处女座">♍ 处女座 (8.23-9.22)</option>
+                    <option value="天秤座">♎ 天秤座 (9.23-10.23)</option>
+                    <option value="天蝎座">♏ 天蝎座 (10.24-11.22)</option>
+                    <option value="射手座">♐ 射手座 (11.23-12.21)</option>
+                    <option value="摩羯座">♑ 摩羯座 (12.22-1.19)</option>
+                    <option value="水瓶座">♒ 水瓶座 (1.20-2.18)</option>
+                    <option value="双鱼座">♓ 双鱼座 (2.19-3.20)</option>
+                </select>
+            </div>
+
+            <!-- 出生日期时间输入 -->
+            <div>
+                <label class="block text-sm font-medium text-purple-300 mb-2">
+                    <span class="mr-2">📅</span>你的出生年月日时
+                </label>
+                <input type="datetime-local" id="birthdate" class="input-mystic w-full px-4 py-3 rounded-xl" required>
+            </div>
+
+            <!-- 提交按钮 -->
+            <button type="submit" class="btn-gradient w-full py-4 rounded-xl font-bold text-lg shadow-lg">
+                <span class="flex items-center justify-center gap-2">
+                    <span>🔮</span>
+                    <span>生成我的人生说明书</span>
+                </span>
+            </button>
+        </form>
+
+        <!-- Loading 动画区域 -->
+        <div id="loadingArea" class="loading-container">
+            <div class="astrolabe">
+                <div class="astrolabe-ring"></div>
+                <div class="astrolabe-ring"></div>
+                <div class="astrolabe-ring"></div>
+                <div class="astrolabe-center"></div>
+                <!-- 星盘符号装饰 -->
+                <span class="astrolabe-symbol" style="top: 5%; left: 50%; transform: translateX(-50%);">☀️</span>
+                <span class="astrolabe-symbol" style="top: 50%; right: 5%; transform: translateY(-50%);">☽</span>
+                <span class="astrolabe-symbol" style="bottom: 5%; left: 50%; transform: translateX(-50%);">⭐</span>
+                <span class="astrolabe-symbol" style="top: 50%; left: 5%; transform: translateY(-50%);">♄</span>
+            </div>
+            <p class="text-purple-300 mt-6 text-sm animate-pulse">正在解读你的生命密码...</p>
+        </div>
+
+        <!-- 结果展示区域 -->
+        <div id="resultArea" class="hidden space-y-6">
+            <!-- 结果卡片 -->
+            <div id="resultCard" class="glass-card rounded-2xl p-6 result-card">
+                <div class="text-center mb-6">
+                    <div class="text-5xl mb-3" id="resultEmoji">🌟</div>
+                    <h2 class="text-2xl font-bold gradient-text" id="resultTitle">你的人生说明书</h2>
+                </div>
+
+                <!-- 基本信息 -->
+                <div class="flex justify-center gap-4 mb-6 text-sm">
+                    <span class="glass-card px-3 py-1 rounded-full" id="resultMbti">INTJ</span>
+                    <span class="glass-card px-3 py-1 rounded-full" id="resultConstellation">水瓶座</span>
+                    <span class="glass-card px-3 py-1 rounded-full" id="resultBirth">2000.01.01</span>
+                </div>
+
+                <!-- 人生解读内容 -->
+                <div class="space-y-4 text-gray-300 text-sm leading-relaxed">
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-purple-400 font-medium mb-2">💫 性格天赋</h3>
+                        <p id="personalityText">你拥有敏锐的洞察力和超前的思维模式，能够在复杂的环境中迅速找到关键所在...</p>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-pink-400 font-medium mb-2">🌙 情感密码</h3>
+                        <p id="loveText">在亲密关系中，你渴望深度的精神连接，表面理性内心却有着澎湃的情感...</p>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-amber-400 font-medium mb-2">💰 财富流向</h3>
+                        <p id="wealthText">你与财富的缘分在于知识变现和长期投资，2024年有意外之财的机遇...</p>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-blue-400 font-medium mb-2">🏥 健康指南</h3>
+                        <p id="healthText">你需要特别关注神经系统保养，保证充足睡眠是你的健康基石...</p>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-4">
+                        <h3 class="text-green-400 font-medium mb-2">🎯 专属建议</h3>
+                        <p id="adviceText">放下完美主义的枷锁，允许自己不完美，才是真正的成长...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 生成分享海报按钮 -->
+            <button id="shareBtn" class="btn-gradient w-full py-4 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center gap-2">
+                <span>📱</span>
+                <span>生成分享海报</span>
+            </button>
+
+            <!-- 海报预览区域（Canvas 画布） -->
+            <div id="posterPreview" class="hidden text-center">
+                <p class="text-gray-400 text-sm mb-4">👇 长按或右键保存图片</p>
+                <div class="inline-block glass-card p-4 rounded-2xl">
+                    <canvas id="shareCanvas" width="375" height="667"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部装饰 -->
+        <footer class="text-center mt-12 text-gray-500 text-xs">
+            <p>✨ 人生三合一 · 仅供娱乐参考 ✨</p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * 人生三合一 - 主脚本
+         * 实现表单提交、Loading 动画、结果展示和分享海报功能
+         */
+
+        // ============================================
+        // 星空背景生成
+        // ============================================
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100; // 星星数量
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                // 随机位置
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                // 随机大小和动画延迟
+                star.style.width = Math.random() * 2 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // ============================================
+        // 模拟数据生成
+        // ============================================
+        const mockData = {
+            personalities: [
+                '你拥有敏锐的洞察力和超前的思维模式，能够在复杂的环境中迅速找到关键所在。你的内心世界丰富多彩，表面上可能显得冷静理性，但灵魂深处燃烧着创造的热情。',
+                '你天生具有领导气质，勇敢且富有冒险精神。面对挑战时，你从不退缩，反而会将困难视为成长的机遇。你的感染力能够激励周围的人。',
+                '你追求完美但不失灵活，细腻的观察力让你能捕捉到别人忽略的细节。你的内心敏感而深邃，这让你在艺术和情感表达方面有独特的天赋。',
+                '你性格温和却意志坚定，善于平衡理想与现实。你具有很强的适应能力，无论环境如何变化，都能保持内心的平静与从容。'
+            ],
+            loveTexts: [
+                '在亲密关系中，你渴望深度的精神连接，表面理性内心却有着澎湃的情感。你需要一个能够理解你内心世界的伴侣，真正的默契比表面的浪漫更重要。',
+                '你的情感世界如同星空般神秘，吸引着周围人的目光。你在爱情中既勇敢又谨慎，一旦认定便会全心投入，但也会保护好自己的心。',
+                '你对爱情有着浪漫的憧憬，同时保持着务实的一面。你懂得在感情中保持独立的自我，这种平衡让你能够建立健康而持久的关系。'
+            ],
+            wealthTexts: [
+                '你与财富的缘分在于知识变现和长期投资，今年有意外之财的机遇。你的财商很高，懂得让钱为你工作，而非你为钱工作。',
+                '你的财运如同潮水，有起有落但总体向上。适合从事创意类工作或将技能转化为多元收入来源。切记：财务规划比追求高收益更重要。',
+                '你对金钱有敏锐的嗅觉，能够发现被忽视的价值。2024年宜守成，2025年适合拓展新的收入渠道。记住：你的价值不仅仅体现在账户余额上。'
+            ],
+            healthTexts: [
+                '你需要特别关注神经系统保养，保证充足睡眠是你的健康基石。长期来看，规律的运动和冥想会给你带来意想不到的益处。',
+                '你的身体素质良好，但要注意消化系统的保养。饮食规律比任何保健品都重要。同时，久坐工作的人群要特别关注脊柱健康。',
+                '你具有很强的生命力，恢复能力出众。但不要仗着年轻就忽视健康体检，预防永远比治疗更重要。找到适合自己的运动节奏。'
+            ],
+            adviceTexts: [
+                '放下完美主义的枷锁，允许自己不完美，才是真正的成长。你已经很好了，接受这一点会让你活得更轻松。',
+                '多给自己一些独处的时间，在喧嚣中寻找宁静。你需要空间来整理思绪，充电后再出发会走得更远。',
+                '勇敢走出舒适区，你比自己想象的更强大。每一次挑战都是礼物，相信过程比结果更重要。',
+                '学会说不，把精力留给真正重要的人和事。你的时间和能量是有限的，要用在刀刃上。'
+            ],
+            emojis: ['🌟', '🔮', '✨', '💫', '⭐', '🌙', '🎭', '🦋']
+        };
+
+        /**
+         * 根据输入生成随机模拟数据
+         * @param {string} mbti - MBTI 类型
+         * @param {string} constellation - 星座
+         * @param {string} birthdate - 出生日期
+         * @returns {object} 模拟数据对象
+         */
+        function generateMockData(mbti, constellation, birthdate) {
+            // 使用输入值作为种子生成伪随机索引，确保相同输入产生相同结果
+            const seed = (mbti.charCodeAt(0) + mbti.charCodeAt(1) + constellation.charCodeAt(0)) % 4;
+
+            return {
+                emoji: mockData.emojis[(mbti.charCodeAt(2) + constellation.charCodeAt(1)) % mockData.emojis.length],
+                personality: mockData.personalities[seed],
+                love: mockData.loveTexts[(seed + 1) % mockData.loveTexts.length],
+                wealth: mockData.wealthTexts[(seed + 2) % mockData.wealthTexts.length],
+                health: mockData.healthTexts[(seed + 3) % mockData.healthTexts.length],
+                advice: mockData.adviceTexts[(seed + 1) % mockData.adviceTexts.length]
+            };
+        }
+
+        // ============================================
+        // 表单提交处理
+        // ============================================
+        document.getElementById('lifeForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const mbti = document.getElementById('mbti').value;
+            const constellation = document.getElementById('constellation').value;
+            const birthdate = document.getElementById('birthdate').value;
+
+            document.getElementById('lifeForm').classList.add('hidden');
+            document.getElementById('loadingArea').classList.add('active');
+            document.getElementById('resultArea').classList.add('hidden');
+
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ mbti, constellation, birthdate })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || '生成失败，请重试');
+                }
+
+                document.getElementById('resultEmoji').textContent = data.emoji;
+                document.getElementById('resultMbti').textContent = data.mbti;
+                document.getElementById('resultConstellation').textContent = data.constellation;
+                document.getElementById('resultBirth').textContent = data.birth;
+                document.getElementById('personalityText').textContent = data.personality;
+                document.getElementById('loveText').textContent = data.love;
+                document.getElementById('wealthText').textContent = data.wealth;
+                document.getElementById('healthText').textContent = data.health;
+                document.getElementById('adviceText').textContent = data.advice;
+
+                document.getElementById('loadingArea').classList.remove('active');
+                document.getElementById('resultArea').classList.remove('hidden');
+                document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+
+            } catch (error) {
+                alert(error.message || '生成失败，请检查网络连接后重试');
+                document.getElementById('loadingArea').classList.remove('active');
+                document.getElementById('lifeForm').classList.remove('hidden');
+            }
+        });
+
+        // ============================================
+        // 生成分享海报功能
+        // ============================================
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            const canvas = document.getElementById('shareCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // 获取表单和结果数据
+            const mbti = document.getElementById('resultMbti').textContent;
+            const constellation = document.getElementById('resultConstellation').textContent;
+            const birth = document.getElementById('resultBirth').textContent;
+            const emoji = document.getElementById('resultEmoji').textContent;
+            const personality = document.getElementById('personalityText').textContent;
+            const love = document.getElementById('loveText').textContent;
+            const wealth = document.getElementById('wealthText').textContent;
+            const health = document.getElementById('healthText').textContent;
+            const advice = document.getElementById('adviceText').textContent;
+
+            // 绘制海报背景
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#0a0a1a');
+            gradient.addColorStop(0.5, '#1a0a2e');
+            gradient.addColorStop(1, '#0d1b2a');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制装饰性星星
+            for (let i = 0; i < 50; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height,
+                    Math.random() * 1.5 + 0.5,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
+                ctx.fill();
+            }
+
+            // 绘制标题
+            ctx.fillStyle = '#a855f7';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ 人生三合一 ✨', canvas.width / 2, 50);
+
+            // 绘制 emoji
+            ctx.font = '60px sans-serif';
+            ctx.fillText(emoji, canvas.width / 2, 120);
+
+            // 绘制标签
+            ctx.font = '14px sans-serif';
+            const tags = [mbti, constellation, birth];
+            const tagWidth = 100;
+            const startX = (canvas.width - tags.length * tagWidth) / 2;
+
+            tags.forEach((tag, i) => {
+                const x = startX + i * tagWidth + tagWidth / 2;
+                // 标签背景
+                ctx.fillStyle = 'rgba(168, 85, 247, 0.2)';
+                ctx.beginPath();
+                ctx.roundRect(x - 40, 135, 80, 28, 14);
+                ctx.fill();
+                // 标签文字
+                ctx.fillStyle = '#c084fc';
+                ctx.fillText(tag, x, 155);
+            });
+
+            // 内容区域样式
+            const sections = [
+                { title: '💫 性格天赋', content: personality },
+                { title: '🌙 情感密码', content: love },
+                { title: '💰 财富流向', content: wealth },
+                { title: '🏥 健康指南', content: health },
+                { title: '🎯 专属建议', content: advice }
+            ];
+
+            let yPos = 200;
+            const lineHeight = 24;
+            const maxWidth = canvas.width - 60;
+
+            sections.forEach(section => {
+                // 标题
+                const titleColor = section.title.includes('性格') ? '#c084fc' :
+                                   section.title.includes('情感') ? '#f472b6' :
+                                   section.title.includes('财富') ? '#fbbf24' :
+                                   section.title.includes('健康') ? '#60a5fa' : '#4ade80';
+
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillStyle = titleColor;
+                ctx.textAlign = 'left';
+                ctx.fillText(section.title, 30, yPos);
+                yPos += 25;
+
+                // 内容文本（自动换行）
+                ctx.font = '14px sans-serif';
+                ctx.fillStyle = '#d1d5db';
+                ctx.textAlign = 'left';
+
+                // 简单换行处理
+                const chars = section.content.split('');
+                let line = '';
+                for (let char of chars) {
+                    const testLine = line + char;
+                    const metrics = ctx.measureText(testLine);
+                    if (metrics.width > maxWidth && line.length > 0) {
+                        ctx.fillText(line, 30, yPos);
+                        line = char;
+                        yPos += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                ctx.fillText(line, 30, yPos);
+                yPos += lineHeight + 15;
+            });
+
+            // 绘制底部水印
+            ctx.font = '12px sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ 人生三合一 · 仅供娱乐参考 ✨', canvas.width / 2, canvas.height - 30);
+
+            // 显示预览
+            document.getElementById('posterPreview').classList.remove('hidden');
+            document.getElementById('posterPreview').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================
+        // 页面初始化
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // 生成星空背景
+            createStars();
+
+            // 设置日期选择器的最大值为今天
+            const today = new Date().toISOString().slice(0, 16);
+            document.getElementById('birthdate').setAttribute('max', today);
+        });
+    </script>
+</body>
+</html>
